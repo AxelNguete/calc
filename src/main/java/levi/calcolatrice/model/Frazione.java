@@ -50,6 +50,7 @@ public class Frazione {
      * @param f secondo operando
      * @return this * f
      */
+
     public Frazione mult(Frazione f){
         return new Frazione(this.numeratore * f.numeratore, this.denominatore * f.denominatore);
     }

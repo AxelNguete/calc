@@ -17,4 +17,8 @@ public enum Operatore {
     public int getPriority() {
         return priority;
     }
+
+    public char getSimbolo() {
+        return simbolo;
+    }
 }

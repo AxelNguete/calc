@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
@@ -33,6 +34,8 @@ public class MainController {
     public Button bracket1;
     public Button bracket2;
     public VBox calcolatrice;
+    private TextField input;
+    private Label output;
 
 
     private ArrayList<String> dati = new ArrayList<>();

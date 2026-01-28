@@ -7,8 +7,9 @@ public class Espressione {
     private String inputExpr;
     ArrayList tokensList;
     private ArrayList<Object> rpn;
-    Stack<Object> output = new ArrayList<>();
+    Stack<Frazione> output = new Stack<>();
     Stack<Object> operatori = new Stack<>();
+
 
     public Espressione(String inputExpr) {
         this.inputExpr = inputExpr;
@@ -62,19 +63,20 @@ public class Espressione {
         }
         return n == 0;
     }
-    private void shuntingYard() throws ExpressionException {
 
+
+    private void shuntingYard() throws ExpressionException {
 
         for (Object token : tokensList) {
             if (token instanceof Frazione) {
-                output.push(token);
+                output.push((Frazione) token);
             } else if (token instanceof Operatore) {
                 Operatore o1 = (Operatore) token;
 
                 while (!operatori.isEmpty() && operatori.peek() instanceof Operatore) {
                     Operatore o2 = (Operatore) operatori.peek();
                     if (o2.getPriority() >= o1.getPriority()) {
-                        output.push(operatori.pop());
+                        output.push((Frazione) operatori.pop());
                     } else {
                         break;
                     }
@@ -85,33 +87,57 @@ public class Espressione {
             } else if (token == Parentesi.PARENTESI_CHIUSA) {
 
                 while (!operatori.isEmpty() && operatori.peek() != Parentesi.PARENTESI_APERTA) {
-                    output.push(operatori.pop());
+                    output.push((Frazione) operatori.pop());
                 }
-                operatori.pop();
+                if (!operatori.isEmpty() && operatori.peek() == Parentesi.PARENTESI_APERTA) {
+                    output.push((Frazione) operatori.pop());
+                }else {
+                    throw new ExpressionException("Parentesi non bilanciate");
+                }
+            }else {
+                throw new ExpressionException("Token scounusciuto: " + token);
             }
         }
 
 
         while (!operatori.isEmpty()) {
+            Object top = operatori.pop();
+            if (top == Parentesi.PARENTESI_APERTA || top == Parentesi.PARENTESI_CHIUSA){
+                throw new ExpressionException("Parentesi non bilanciate");
+            }
 
-            output.push(operatori.pop());
+            output.push((Frazione) operatori.pop());
         }
-
-
     }
-    public void risolvi(){
-        Stack<Object> output = new Stack<>();
-        for (Object o : rpn){
+
+    public Frazione risolvi(){
+        Stack<Frazione> stack = new Stack<>();
+        for (Object o : output){
             if(o instanceof Frazione){
-                output.push((Frazione)o);
-            }else{
-                Frazione n2 = (Frazione) output.pop();
-                switch (Operatore o){
-                    case Add
-                }        }
+                stack.push((Frazione)o);
+            }else if(o instanceof Operatore){
+                Operatore op = (Operatore) o;
+
+                Frazione n1 = output.pop();
+                Frazione n2 = output.pop();
+
+                switch ((Operatore)o){
+                    case ADD -> stack.push(n1.add(n2));
+                    case SUB -> stack.push(n1.sott(n2));
+                    case MULT -> stack.push(n1.mult(n2));
+                    case DIV -> stack.push(n1.div(n2));
+                    case POW -> stack.push(n1.pow(n2));
+                    default -> throw new IllegalArgumentException("Operatore sconusciuto" + op);
+                }
+        }else {
+            throw new IllegalArgumentException();
+            }
         }
-        Frazione risultato = (Frazione)output.pop();
-        return risultato;
+        if (stack.size() != 1){
+            throw new IllegalStateException("Espressione non valida, stack finale con " + stack.size() + " elementi");
+        }
+
+        return stack.pop();
     }
 
 }
