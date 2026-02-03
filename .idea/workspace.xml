@@ -4,8 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b4572f88-29ea-4e16-ab30-3c31c4582cd8" name="Changes" comment="secondo commit">
+    <list default="true" id="b4572f88-29ea-4e16-ab30-3c31c4582cd8" name="Changes" comment="terzo commit">
+      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Expression.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/MainApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/MainApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Espressione.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/ExpressionException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/ExpressionException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Frazione.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Frazione.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Operatore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Operatore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Parentesi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Parentesi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,16 +32,16 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "AxelNguete"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;AxelNguete&quot;
   }
-}]]></component>
+}</component>
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
     "url": "https://github.com/AxelNguete/calcolatrice.git",
-    "accountId": "58b98555-c136-4c14-a139-b38072c0d678"
+    "accountId": "0d48f437-b301-4a8f-be0a-10c81c6ca952"
   }
 }]]></component>
   <component name="MavenImportPreferences">
@@ -51,17 +60,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.MainApplication.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;Z:/informatica/Calcolatrice&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.MainApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "Z:/informatica/Calcolatrice"
   }
-}</component>
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.26830.84" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="b4572f88-29ea-4e16-ab30-3c31c4582cd8" name="Changes" comment="" />
@@ -89,9 +106,21 @@
     <option name="localTasksCounter" value="3" />
     <servers />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="primo commit" />
     <MESSAGE value="secondo commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="secondo commit" />
+    <MESSAGE value="terzo commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="terzo commit" />
   </component>
 </project>

@@ -1,24 +1,38 @@
 package levi.calcolatrice.model;
 
 public enum Operatore {
-    ADD('+', 1), SUB('-', 1), MULT('*', 2), DIV('/', 2), POW('^', 3);
+    ADD('+', 1, true),
+    SUB('-', 1, true),
+    MULT('*', 2, true),
+    DIV('/', 2, true),
+    POW('^', 3, false);
+
     private char simbolo;
     private int priority;
+    private boolean leftAssociative;
 
-    Operatore(char simbolo, int priority) {
+    Operatore(char simbolo, int priority, boolean leftAssociative) {
         this.simbolo = simbolo;
         this.priority = priority;
+        this.leftAssociative = leftAssociative;
     }
-    @Override
-    public String toString() {
-        return Character.toString(simbolo);
+
+    public char getSimbolo() {
+        return simbolo;
     }
 
     public int getPriority() {
         return priority;
     }
 
-    public char getSimbolo() {
-        return simbolo;
+    public boolean isLeftAssociative() {
+        return leftAssociative;
+    }
+
+    public static Operatore getOperatore(char simbolo) {
+        for (Operatore op : values())
+            if (op.simbolo == simbolo)
+                return op;
+        return null;
     }
 }
