@@ -171,8 +171,8 @@ public class Expression {
             } else if (token instanceof Operatore) {
                 while (!stack.isEmpty() && stack.peek() instanceof Operatore op2){
 
-                    boolean maggiore = op2.getPriority() > op1.getPriority();
-                    boolean ugualeLeft = op2.getPriority() == op1.getPriority() && op1.isleftAssociative();
+//                    boolean maggiore = op2.getPriority() > op1.getPriority();
+//                    boolean ugualeLeft = op2.getPriority() == op1.getPriority() && op1.isleftAssociative();
 
                     // TODO
 

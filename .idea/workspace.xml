@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b4572f88-29ea-4e16-ab30-3c31c4582cd8" name="Changes" comment="terzo commit">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Espressione.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Expression.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Expression.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Frazione.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/levi/calcolatrice/model/Frazione.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/levi/calcolatrice/views/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/levi/calcolatrice/views/style.css" afterDir="false" />
-    </list>
+    <list default="true" id="b4572f88-29ea-4e16-ab30-3c31c4582cd8" name="Changes" comment="css cambiato, parsing aggiunto, RPN DA FINIRE" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -91,7 +85,15 @@
       <option name="project" value="LOCAL" />
       <updated>1769590554369</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="css cambiato, parsing aggiunto, RPN DA FINIRE">
+      <option name="closed" value="true" />
+      <created>1770195233778</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1770195233778</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -109,6 +111,7 @@
     <MESSAGE value="primo commit" />
     <MESSAGE value="secondo commit" />
     <MESSAGE value="terzo commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="terzo commit" />
+    <MESSAGE value="css cambiato, parsing aggiunto, RPN DA FINIRE" />
+    <option name="LAST_COMMIT_MESSAGE" value="css cambiato, parsing aggiunto, RPN DA FINIRE" />
   </component>
 </project>
