@@ -99,11 +99,14 @@ public class Expression {
                         validTokensList.add(token);
                         stato = 2;
                     }
-                    else if (token instanceof Parentesi) {
-                        // TODO
+                    else if (token == Parentesi.PARENTESI_APERTA) {
+                        validTokensList.add(token);
+                        stato = 0;
                     }
                     else if (token instanceof Operatore) {
-                        // TODO
+
+                        throw new ExpressionException("Espressione non valida",
+                                "Un operatore non puo iniziare l'operazione");
                     }
                     break;
 
@@ -112,26 +115,42 @@ public class Expression {
                         validTokensList.add(token);
                         stato = 2;
                     }
-                    else if (token instanceof Parentesi) {
-                        // TODO
+                    else if ((boolean) (token = Parentesi.PARENTESI_APERTA)) {
+                        validTokensList.add(token);
+                        stato = 0;
                     }
-                    else if (token instanceof Operatore) {
-                        throw new ExpressionException("Errore sintattico",
-                                "Due operatori consecutivi");
+                    else  {
+                        throw new ExpressionException("Espressiome non valida",
+                                "Operatore seguito da token non valido");
                     }
                     break;
 
-                case 2:
+                case 2: // dopo un numero
                     if (token instanceof Operatore) {
                         validTokensList.add(token);
                         stato = 1;
                     }
-                    else if (token instanceof Parentesi) {
-                        // TODO
+                    else if ((boolean) (token = Parentesi.PARENTESI_CHIUSA)) {
+                        validTokensList.add(token);
+                        stato = 3;
                     }
-                    else if (token instanceof Frazione) {
-                        throw new ExpressionException("Errore sintattico",
+                    else  {
+                        throw new ExpressionException("Espressione non valida",
                                 "Due numeri consecutivi");
+                    }
+                    break;
+                case 3:
+                    if (token instanceof Operatore) {
+                        validTokensList.add(token);
+                        stato = 1;
+                    }
+                    else if ((boolean) (token = Parentesi.PARENTESI_CHIUSA)) {
+                        validTokensList.add(token);
+                        stato = 3;
+                    }
+                    else  {
+                        throw new ExpressionException("Espressione non valida",
+                                "Toke non valido dopo la parentesi");
                     }
                     break;
             }
@@ -139,11 +158,28 @@ public class Expression {
 
         if (stato == 1)
             throw new ExpressionException("Espressione non valida",
-                    "Termina con operatore");
+                    "L'espressione termina con un operatore");
     }
 
 
     public void toRPN() {
+        Deque<Object> stack = new ArrayDeque<>();
+
+        for(Object token : validTokensList){
+            if(token instanceof  Frazione){
+                rpnExpression.add(token);
+            } else if (token instanceof Operatore) {
+                while (!stack.isEmpty() && stack.peek() instanceof Operatore op2){
+
+                    boolean maggiore = op2.getPriority() > op1.getPriority();
+                    boolean ugualeLeft = op2.getPriority() == op1.getPriority() && op1.isleftAssociative();
+
+                    // TODO
+
+                }
+
+            }
+        }
 
     }
 

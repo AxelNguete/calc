@@ -14,14 +14,17 @@ public class Frazione {
     }
 
     private void normalizza() {
+        // in caso sia 0
         if (numeratore == 0) {
             denominatore = 1;
             return;
         }
+        // segni
         if (denominatore < 0) {
             denominatore *= -1;
             numeratore *= -1;
         }
+        // semplificazione
         long mcd = massimoComunDenominatore(numeratore, denominatore);
         numeratore /= mcd;
         denominatore /= mcd;
@@ -31,8 +34,11 @@ public class Frazione {
         long a1 = Math.abs(a);
         long b1 = Math.abs(b);
         while (a1 != b1) {
-            if (a1 > b1) a1 -= b1;
-            else b1 -= a1;
+            if (a1 > b1) {
+                a1 -= b1;
+            }else if (b1 > a1) {
+                b1 -= a1;
+                }
         }
         return a1;
     }
