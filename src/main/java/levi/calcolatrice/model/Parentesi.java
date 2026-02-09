@@ -10,10 +10,6 @@ public enum Parentesi {
         this.simbolo = simbolo;
     }
 
-    public char getSimbolo() {
-        return simbolo;
-    }
-
     public static Parentesi getParentesi(char simbolo) {
         if (simbolo == '(') return PARENTESI_APERTA;
         if (simbolo == ')') return PARENTESI_CHIUSA;

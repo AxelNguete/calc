@@ -6,8 +6,7 @@ public class Frazione {
 
     public Frazione(long numeratore, long denominatore) {
         if (denominatore == 0)
-            throw new ArithmeticException("Non definito razionale con denominatore = 0");
-
+            throw new ArithmeticException("Denominatore = 0");
         this.numeratore = numeratore;
         this.denominatore = denominatore;
         normalizza();
@@ -38,7 +37,7 @@ public class Frazione {
                 a1 -= b1;
             }else if (b1 > a1) {
                 b1 -= a1;
-                }
+            }
         }
         return a1;
     }
@@ -76,13 +75,13 @@ public class Frazione {
 
     public Frazione pow(Frazione exp) {
         if (exp.denominatore != 1)
-            throw new ArithmeticException("Esponente non intero non supportato");
+            throw new ArithmeticException("Esponente non intero");
 
         long e = exp.numeratore;
 
         if (e == 0) {
             if (numeratore == 0)
-                throw new ArithmeticException("0^0 non definito");
+                throw new ArithmeticException("0^0");
             return new Frazione(1, 1);
         }
 

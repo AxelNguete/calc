@@ -17,10 +17,6 @@ public enum Operatore {
         this.leftAssociative = leftAssociative;
     }
 
-    public char getSimbolo() {
-        return simbolo;
-    }
-
     public int getPriority() {
         return priority;
     }

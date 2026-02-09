@@ -4,91 +4,82 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.VBox;
+import levi.calcolatrice.model.Expression;
+import levi.calcolatrice.model.ExpressionException;
+import levi.calcolatrice.model.Frazione;
 
 import java.util.ArrayList;
 
 public class MainController {
+
     @FXML
     public Label operazione;
     @FXML
-    public Button b0;
-    public Button b1;
-    public Button b2;
-    public Button b3;
-    public Button b4;
-    public Button b5;
-    public Button b6;
-    public Button b7;
-    public Button b8;
-    public Button b9;
-    public Button eq;
-    public Button addiz;
-    public Button sott;
-    public Button molt;
-    public Button div;
     public Button back;
-    public Button clearBtn;
-    public Button pow;
-    public Button bracket1;
-    public Button bracket2;
-    public VBox calcolatrice;
-    private TextField input;
-    private Label output;
-
 
     private ArrayList<String> dati = new ArrayList<>();
 
-    public void initialize(){
+    public void initialize() {
         dati.add("");
         operazione.setText("");
         back.setDisable(true);
     }
 
     public void modifica(ActionEvent actionEvent) {
-        String n = ((Button)actionEvent.getSource()).getText();
-        switch(dati.getLast()){
-            case "+", "-", "x", ":", "^", "(", ")":
-                if(n.equals("+") || n.equals("-") || n.equals("x") || n.equals(":") || n.equals("^") || n.equals("(") || n.equals(")")){
-                    break;
-                }
-                dati.add(n);
-                break;
-            default:
-                dati.add(n);
-                break;
+        String n = ((Button) actionEvent.getSource()).getText();
+
+        switch (dati.getLast()) {
+            case "+", "-", "x", ":", "^", "(", ")" ->
+            { if (!"+-x:^()".contains(n)) dati.add(n); }
+            default -> dati.add(n);
         }
+
         aggiorna();
     }
 
-    public void risolvi(){
-        //TODO
+    public void risolvi() {
+        try {
+            String expr = operazione.getText()
+                    .replace("x", "*")
+                    .replace(":", "/");
+
+            Expression e = new Expression(expr);
+
+            e.scanner();
+            e.parser();
+            e.toRPN();
+            e.calcRPN();
+
+            Frazione risultato = e.getRisultato();
+            operazione.setText(risultato.toString());
+
+            dati.clear();
+            dati.add(risultato.toString());
+
+        } catch (ExpressionException ex) {
+            operazione.setText("Errore: " + ex.getMessage());
+        } catch (Exception ex) {
+            operazione.setText("Errore");
+        }
     }
 
-    public void indietro(){
+    public void indietro() {
         dati.remove(dati.getLast());
         aggiorna();
     }
 
-    public void cancella(){
+    public void cancella() {
         String s = dati.getFirst();
         dati.clear();
         dati.add(s);
         aggiorna();
     }
 
-    public void aggiorna(){
-        String s = "";
-        for(String n : dati){
-            s += n;
-        }
-        operazione.setText(s);
-        if(dati.size() > 1){
-            back.setDisable(false);
-        }else{
-            back.setDisable(true);
-        }
+    public void aggiorna() {
+        StringBuilder s = new StringBuilder();
+        for (String n : dati) s.append(n);
+        operazione.setText(s.toString());
 
+        back.setDisable(dati.size() <= 1);
     }
 }
