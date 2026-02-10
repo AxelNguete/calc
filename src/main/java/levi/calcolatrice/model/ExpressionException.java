@@ -3,7 +3,7 @@ package levi.calcolatrice.model;
 public class ExpressionException extends Exception {
     private String messageDetails;
 
-    public ExpressionException(String message, String messageDetails) {
+    public ExpressionException(String message) {
         super(message);
         this.messageDetails = messageDetails;
     }

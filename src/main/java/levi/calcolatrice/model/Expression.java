@@ -57,8 +57,8 @@ public class Expression {
                     tokenList.add(Parentesi.PARENTESI_CHIUSA);
                     parentesi--;
                     if (parentesi < 0)
-                        throw new ExpressionException("Parentesi non bilanciate",
-                                "Errore in posizione " + pos);
+                        throw new ExpressionException("Parentesi non bilanciate"
+                        );
                     break;
 
                 case '0','1','2','3','4','5','6','7','8','9':
@@ -75,8 +75,8 @@ public class Expression {
                     break;
 
                 default:
-                    throw new ExpressionException("Carattere non valido",
-                            "Carattere '" + c + "' in posizione " + pos);
+                    throw new ExpressionException("Carattere non valido"
+                    );
             }
             pos++;
         }
@@ -85,29 +85,36 @@ public class Expression {
             tokenList.add(new Frazione(numeratore, 1));
 
         if (parentesi != 0)
-            throw new ExpressionException("Parentesi non bilanciate", "");
+            throw new ExpressionException("Parentesi non bilanciate");
     }
 
 
     public void parser() throws ExpressionException {
         int stato = 0;
+        boolean lastWasOperator = true;
 
         for (Object token : tokenList) {
+
             switch (stato) {
+
                 case 0:
                     if (token instanceof Frazione) {
                         validTokensList.add(token);
                         stato = 2;
+                        lastWasOperator = false;
                     }
                     else if (token == Parentesi.PARENTESI_APERTA) {
                         validTokensList.add(token);
-                        stato = 0;
+                        lastWasOperator = true;
                     }
-                    else if (token instanceof Operatore) {
-                        throw new ExpressionException("Errore sintattico", "L'espressione non iniziare con un operatore");
-                    } else if (token == Parentesi.PARENTESI_CHIUSA) {
-                        throw new ExpressionException("Errore sintattico","Parentesi chiusa senza apertura");
-
+                    else if (token instanceof Operatore op) {
+                        if (op == Operatore.SUB && lastWasOperator) {
+                            validTokensList.add(new Frazione(-1,1));
+                            validTokensList.add(Operatore.MULT);
+                            lastWasOperator = true;
+                            break;
+                        }
+                        throw new ExpressionException("Operatore inatteso");
                     }
                     break;
 
@@ -115,14 +122,21 @@ public class Expression {
                     if (token instanceof Frazione) {
                         validTokensList.add(token);
                         stato = 2;
+                        lastWasOperator = false;
                     }
                     else if (token == Parentesi.PARENTESI_APERTA) {
                         validTokensList.add(token);
                         stato = 0;
+                        lastWasOperator = true;
                     }
-                    else if (token == Parentesi.PARENTESI_CHIUSA) {
-                        throw new ExpressionException("Errore sintattico",
-                                "Parentesi chiusa dopo operatore");
+                    else if (token instanceof Operatore op) {
+                        if (op == Operatore.SUB) {
+                            validTokensList.add(new Frazione(-1,1));
+                            validTokensList.add(Operatore.MULT);
+                            lastWasOperator = true;
+                            break;
+                        }
+                        throw new ExpressionException("Doppio operatore");
                     }
                     break;
 
@@ -130,27 +144,27 @@ public class Expression {
                     if (token instanceof Operatore) {
                         validTokensList.add(token);
                         stato = 1;
+                        lastWasOperator = true;
                     }
                     else if (token == Parentesi.PARENTESI_CHIUSA) {
                         validTokensList.add(token);
-                        stato = 2;
+                        lastWasOperator = false;
                     }
-                    else if (token instanceof Frazione) {
-                        throw new ExpressionException("Errore sintattico",
-                                "Due numeri consecutivi");
-                    } else if (token == Parentesi.PARENTESI_APERTA) {
-                        throw new ExpressionException("Errore sintattico",
-                                "Parentesi aperta dopo numero");
-
+                    else if (token == Parentesi.PARENTESI_APERTA) {
+                        throw new ExpressionException("Parentesi aperta dopo numero");
+                    }
+                    else {
+                        throw new ExpressionException("Token inatteso");
                     }
                     break;
             }
         }
 
         if (stato == 1)
-            throw new ExpressionException("Espressione non valida",
-                    "Termina con operatore");
+            throw new ExpressionException("Espressione incompleta");
     }
+
+
 
 
     public void toRPN() throws ExpressionException{
@@ -160,7 +174,9 @@ public class Expression {
 
             if(token instanceof Frazione){
                 rpnExpression.add(token);
+
             } else if (token instanceof Operatore op1) {
+
                 while (!stack.isEmpty() && stack.peek() instanceof Operatore op2) {
                     boolean cond1 = op1.isLeftAssociative() && op1.getPriority() <= op2.getPriority();
                     boolean cond2 = !op1.isLeftAssociative() && op1.getPriority() < op2.getPriority();
@@ -172,8 +188,10 @@ public class Expression {
                     }
                 }
                 stack.push(op1);
+
             } else if (token == Parentesi.PARENTESI_APERTA) {
                 stack.push(token);
+
             } else if (token == Parentesi.PARENTESI_CHIUSA) {
                 boolean foundOpen = false;
 
@@ -187,22 +205,22 @@ public class Expression {
                     rpnExpression.add(top);
                 }
                 if(!foundOpen){
-                    throw new ExpressionException("Parentesi non bilanciate", "");
+                    throw new ExpressionException("Parentesi non bilanciate");
                 }
-
-            }
-            while (!stack.isEmpty()){
-                Object top = stack.pop();
-
-                if(top instanceof Parentesi)
-                    throw new ExpressionException("Parentesi non bilanciate", "");
-
-                    rpnExpression.add(top);
             }
         }
 
 
+        while (!stack.isEmpty()){
+            Object top = stack.pop();
+
+            if(top instanceof Parentesi)
+                throw new ExpressionException("Parentesi non bilanciate");
+
+            rpnExpression.add(top);
+        }
     }
+
 
 
     public void calcRPN() {

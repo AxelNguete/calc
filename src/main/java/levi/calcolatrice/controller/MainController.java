@@ -27,15 +27,46 @@ public class MainController {
 
     public void modifica(ActionEvent actionEvent) {
         String n = ((Button) actionEvent.getSource()).getText();
+        String last = dati.getLast();
 
-        switch (dati.getLast()) {
-            case "+", "-", "x", ":", "^", "(", ")" ->
-            { if (!"+-x:^()".contains(n)) dati.add(n); }
-            default -> dati.add(n);
+
+        if ("+-x:^".contains(n)) {
+
+
+            if (n.equals("-")) {
+                // Se l'ultimo è un operatore o "(" o è l'inizio quindi -
+                if ("+-x:^(".contains(last) || last.equals("")) {
+                    dati.add(n);
+                    aggiorna();
+                    return;
+                }
+            }
+
+            // Evita due operatori consecutivi (tranne il meno)
+            if ("+-x:^".contains(last)) return;
+
+            dati.add(n);
+        }
+
+
+        else if (n.equals("(")) {
+            dati.add(n);
+        }
+
+
+        else if (n.equals(")")) {
+            dati.add(n);
+        }
+
+
+        else {
+            dati.add(n);
         }
 
         aggiorna();
     }
+
+
 
     public void risolvi() {
         try {
@@ -54,13 +85,16 @@ public class MainController {
             operazione.setText(risultato.toString());
 
             dati.clear();
+            dati.add("");
             dati.add(risultato.toString());
+
 
         } catch (ExpressionException ex) {
             operazione.setText("Errore: " + ex.getMessage());
         } catch (Exception ex) {
             operazione.setText("Errore");
         }
+
     }
 
     public void indietro() {
@@ -69,9 +103,8 @@ public class MainController {
     }
 
     public void cancella() {
-        String s = dati.getFirst();
         dati.clear();
-        dati.add(s);
+        dati.add("");
         aggiorna();
     }
 
